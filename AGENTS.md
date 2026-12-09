@@ -58,3 +58,31 @@ in `benchmark/AGENTS.md` assume `benchmark/`.
 7. Before finishing a change: `cd toolbox && pytest -m "not gpu and not calibration"`
    and `python scripts/gen_model_docs.py --check`; after touching the evaluator,
    `python benchmark/tools/test_evaluate.py`.
+8. Publish a change only after its behavior is confirmed, following
+   [Publishing changes](#publishing-changes).
+
+## Publishing changes
+
+Push confirmed work to the owner's repository. `origin` is
+`https://github.com/tanhao-call/Robot_reward_box.git`, authenticated as
+`tanhao-call` over HTTPS through the `gh` credential helper. `upstream` is
+`https://github.com/showlab/RewardBox.git`; fetch updates from it, and do not
+push to it.
+
+On 2026-12-09, `git push origin main` completed with the default `github.com`
+address and no pinned IP. GitHub's address changes between attempts, so do not
+pin it. This clone aborts a stalled transfer after 20 seconds
+(`http.lowSpeedLimit=1`, `http.lowSpeedTime=20`). When a push stops for that
+reason, run `git push` again. If Git asks for credentials, run
+`gh auth login --hostname github.com --web` and then `gh auth setup-git`.
+
+After a code change, stage, commit, and push it only when the changed behavior
+has been confirmed: the checks in rule 7 pass, or the narrower check that
+covers that change. Leave a failing or unverified change uncommitted. Commit
+only the files that belong to the confirmed change, then run `git push`.
+Never commit an API key or any other credential.
+
+This environment has no Git `user.name` or `user.email`, and those settings must
+not be written into Git config. Pass them for the one commit:
+`GIT_AUTHOR_NAME` and `GIT_COMMITTER_NAME` are `hao tan`; `GIT_AUTHOR_EMAIL` and
+`GIT_COMMITTER_EMAIL` are `76555039+tanhao-call@users.noreply.github.com`.
