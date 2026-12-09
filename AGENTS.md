@@ -71,9 +71,13 @@ push to it.
 
 On 2026-12-09, `git push origin main` completed with the default `github.com`
 address and no pinned IP. GitHub's address changes between attempts, so do not
-pin it. This clone aborts a stalled transfer after 20 seconds
-(`http.lowSpeedLimit=1`, `http.lowSpeedTime=20`). When a push stops for that
-reason, run `git push` again. If Git asks for credentials, run
+pin it. This clone gives up on a connection that does not start within 10
+seconds (`http.connectTimeout=10`) and on a transfer that stalls for 20 seconds
+(`http.lowSpeedLimit=1`, `http.lowSpeedTime=20`). When a push stops for either
+reason, run `git push` again. Restore those limits with
+`git config http.connectTimeout 10`, `git config http.lowSpeedLimit 1`, and
+`git config http.lowSpeedTime 20` when they are missing. If Git asks for
+credentials, run
 `gh auth login --hostname github.com --web` and then `gh auth setup-git`.
 
 After a code change, stage, commit, and push it only when the changed behavior
