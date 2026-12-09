@@ -1,6 +1,10 @@
 # RRM-Bench-1K videos are distributed separately (dataset hosting), not through git.
 benchmark/episodes/**/*.mp4
 
+# Local model weights and benchmark media. Keep these out of git.
+/models/
+/data/
+
 __pycache__/
 *.py[cod]
 .pytest_cache/
